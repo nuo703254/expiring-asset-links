@@ -1,0 +1,7 @@
+{
+  "name": "expiring-asset-links",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "tsx links.ts" },
+  "devDependencies": { "tsx": "^4.7.0", "typescript": "^5.4.0" }
+}
