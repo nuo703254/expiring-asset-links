@@ -11,6 +11,9 @@ npm install
 npx tsx links.ts
 ```
 
+On first run, the example creates the private `media-assets` bucket. Set
+`INFRAI_STORAGE_BUCKET` to use a bucket with a different name.
+
 ## How it does it
 
 "How do I share a file that stops working after a while — and downloads instead of opening in the tab?" → mint a **signed GET URL** with the TTL you want and a download disposition.

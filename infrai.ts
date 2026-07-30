@@ -17,6 +17,10 @@ async function call<T = any>(method: string, path: string, body?: unknown): Prom
 
 export const infrai = {
   storage: {
+    bucket: {
+      create: (name: string) => call("POST", "/v1/storage/bucket/create", { name }),
+      get: (bucket: string) => call("GET", `/v1/storage/bucket/get/${bucket}`),
+    },
     object: {
       // sign a time-boxed GET; response_disposition can force a download
       presign: (bucket: string, key: string, body: Record<string, unknown>) =>

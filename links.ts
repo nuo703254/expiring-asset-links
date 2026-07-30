@@ -1,7 +1,18 @@
 import { pathToFileURL } from "node:url";
 import { infrai } from "./infrai";
 
-const BUCKET = "media-assets";
+const BUCKET = process.env.INFRAI_STORAGE_BUCKET ?? "media-assets";
+
+async function ensureBucket() {
+  try {
+    await infrai.storage.bucket.get(BUCKET);
+  } catch (error) {
+    if (!(error instanceof Error) || !error.message.startsWith("STORAGE_BUCKET_NOT_FOUND:")) {
+      throw error;
+    }
+    await infrai.storage.bucket.create(BUCKET);
+  }
+}
 
 // Mint a time-limited link to a media asset (a preview cut, a paid download, ...).
 // The link stops working after ttlMinutes; response_disposition forces the browser
@@ -11,6 +22,7 @@ export async function assetLink(
   ttlMinutes = 15,
   filename?: string,
 ): Promise<{ url: string; expiresInMinutes: number }> {
+  await ensureBucket();
   const { url } = await infrai.storage.object.presign(BUCKET, key, {
     op: "get",
     expires_seconds: ttlMinutes * 60,
